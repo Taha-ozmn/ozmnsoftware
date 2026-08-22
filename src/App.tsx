@@ -29,12 +29,16 @@ function App() {
       <Nav scrolled={scrolled} />
       {ready ? <SceneRail /> : null}
 
-      {webgl && ready ? (
-        <Suspense fallback={null}>
-          <ExperienceCanvas
-            reducedMotion={reducedMotion || isMobile}
-            isMobile={isMobile}
-          />
+      {webgl ? (
+        <Suspense fallback={<div className="fallback-bg" aria-hidden />}>
+          {ready ? (
+            <ExperienceCanvas
+              reducedMotion={reducedMotion || isMobile}
+              isMobile={isMobile}
+            />
+          ) : (
+            <div className="fallback-bg" aria-hidden />
+          )}
         </Suspense>
       ) : (
         <div className="fallback-bg" aria-hidden />
@@ -42,10 +46,10 @@ function App() {
 
       <div className={`experience ${ready ? 'ready' : ''}`} id="top">
         <div className="scroll-track" aria-hidden>
-          <div id="services" className="scroll-mark" style={{ top: '22%' }} />
-          <div id="contact" className="scroll-mark" style={{ top: '88%' }} />
+          <div id="services" className="scroll-mark" style={{ top: '14%' }} />
+          <div id="contact" className="scroll-mark" style={{ top: '90%' }} />
         </div>
-        {ready ? <ExperienceOverlay /> : null}
+        <ExperienceOverlay />
       </div>
     </>
   );

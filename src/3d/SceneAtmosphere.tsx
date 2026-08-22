@@ -55,7 +55,7 @@ export function SceneAtmosphere({ reducedMotion = false }: SceneAtmosphereProps)
   return (
     <>
       <color attach="background" args={[palette.bg]} />
-      <fog attach="fog" args={[palette.bg, 9, 46]} />
+      <fog attach="fog" args={[palette.bg, 10, 55]} />
       <ambientLight intensity={0.42} color="#d7ecff" />
       <directionalLight ref={keyLight} position={[4, 6, 3]} intensity={0.95} color="#eef6ff" />
       <pointLight ref={accent} position={[-3, 2, -5]} intensity={0.85} color={palette.sky} />

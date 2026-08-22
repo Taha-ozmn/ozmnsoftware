@@ -5,13 +5,14 @@ type PriceRevealProps = {
   value: number;
   label: string;
   active: boolean;
+  quoteOnly?: boolean;
 };
 
-export function PriceReveal({ value, label, active }: PriceRevealProps) {
+export function PriceReveal({ value, label, active, quoteOnly = false }: PriceRevealProps) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!active) {
+    if (!active || quoteOnly || value <= 0) {
       setDisplay(0);
       return;
     }
@@ -29,11 +30,18 @@ export function PriceReveal({ value, label, active }: PriceRevealProps) {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [active, value]);
+  }, [active, value, quoteOnly]);
+
+  const text =
+    quoteOnly || value <= 0
+      ? label
+      : label.includes('+')
+        ? `${display.toLocaleString('tr-TR')}+ TL`
+        : `${display.toLocaleString('tr-TR')} TL`;
 
   return (
     <motion.p
-      className="price"
+      className={`price ${quoteOnly ? 'price-quote' : ''}`}
       initial={false}
       animate={
         active
@@ -42,9 +50,7 @@ export function PriceReveal({ value, label, active }: PriceRevealProps) {
       }
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      {label.includes('+')
-        ? `${display.toLocaleString('tr-TR')}+ TL`
-        : `${display.toLocaleString('tr-TR')} TL`}
+      {text}
     </motion.p>
   );
 }

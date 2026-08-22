@@ -1,19 +1,35 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { scenes, services, heroCopy, ctaCopy, footerCopy } from '../data/experience';
+import { motion, AnimatePresence, type ReactNode } from 'framer-motion';
+import {
+  scenes,
+  services,
+  heroCopy,
+  ctaCopy,
+  footerCopy,
+  navStops,
+} from '../data/experience';
 import { getWhatsAppUrl, siteConfig } from '../config/site';
 import { PriceReveal } from './PriceReveal';
 import { MagneticButton } from './MagneticButton';
 import { ScrollHint } from './SceneRail';
 import { useThrottledProgress } from '../hooks/useProgress';
 import { scrollToProgress } from '../utils/scrollTo';
+import type { ServiceCopy } from '../data/experience';
 
 function sceneOpacity(progress: number, start: number, end: number) {
-  const fadeIn = Math.min((end - start) * 0.35, 0.07);
-  const fadeOut = Math.min((end - start) * 0.35, 0.09);
+  const span = end - start;
+  const fadeIn = Math.min(span * 0.35, 0.06);
+  const fadeOut = Math.min(span * 0.35, 0.08);
   if (progress < start || progress > end) return 0;
-  if (progress < start + fadeIn) return (progress - start) / fadeIn;
-  if (progress > end - fadeOut) return (end - progress) / fadeOut;
-  return 1;
+
+  let opacity = 1;
+  // İlk sahne fade-in ile 0 opacity'de başlamasın (boş ilk ekran)
+  if (start > 0 && progress < start + fadeIn) {
+    opacity = (progress - start) / fadeIn;
+  }
+  if (progress > end - fadeOut) {
+    opacity = Math.min(opacity, (end - progress) / fadeOut);
+  }
+  return opacity;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -21,19 +37,21 @@ const ease = [0.22, 1, 0.36, 1] as const;
 function PanelContent({
   active,
   children,
+  instant = false,
 }: {
   active: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
+  instant?: boolean;
 }) {
   return (
     <AnimatePresence mode="sync">
       {active ? (
         <motion.div
           className="panel-inner"
-          initial={{ opacity: 0, y: 36, filter: 'blur(12px)' }}
+          initial={instant ? false : { opacity: 0, y: 36, filter: 'blur(12px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -18, filter: 'blur(8px)' }}
-          transition={{ duration: 0.55, ease }}
+          transition={{ duration: instant ? 0.35 : 0.55, ease }}
         >
           {children}
         </motion.div>
@@ -42,16 +60,50 @@ function PanelContent({
   );
 }
 
+function ServicePanel({
+  opacity,
+  tag,
+  service,
+}: {
+  opacity: number;
+  tag: string;
+  service: ServiceCopy;
+}) {
+  return (
+    <section
+      className="panel"
+      style={{
+        opacity: Math.max(opacity, 0.001),
+        pointerEvents: opacity > 0.15 ? 'auto' : 'none',
+      }}
+    >
+      <PanelContent active={opacity > 0.18}>
+        <p className="scene-tag">{tag}</p>
+        <h2>{service.title}</h2>
+        <PriceReveal
+          value={service.price}
+          label={service.priceLabel}
+          active={opacity > 0.4}
+          quoteOnly={service.quoteOnly}
+        />
+        <p className="lead">{service.subtitle}</p>
+        <p className="body">{service.description}</p>
+        {service.platform ? <p className="platform">{service.platform}</p> : null}
+        <p className="note">{service.note}</p>
+      </PanelContent>
+    </section>
+  );
+}
+
 export function ExperienceOverlay() {
   const progress = useThrottledProgress(36);
-  const heroO = sceneOpacity(progress, scenes[0].range[0], scenes[0].range[1]);
-  const webO = sceneOpacity(progress, scenes[1].range[0], scenes[1].range[1]);
-  const ecoO = sceneOpacity(progress, scenes[2].range[0], scenes[2].range[1]);
-  const mobO = sceneOpacity(progress, scenes[3].range[0], scenes[3].range[1]);
-  const ctaO = sceneOpacity(progress, scenes[4].range[0], scenes[4].range[1]);
+  const opacities = scenes.map((s) => sceneOpacity(progress, s.range[0], s.range[1]));
+  const [heroO, webO, ecoO, mobO, qrO, customO, ctaO] = opacities;
 
   const whatsapp = getWhatsAppUrl();
   const mailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent('Yeni Proje — OZMN SOFTWARE')}`;
+  const contactStop = navStops.find((s) => s.id === 'contact')?.progress ?? 0.9;
+  const servicesStop = navStops.find((s) => s.id === 'web')?.progress ?? 0.14;
 
   return (
     <div className="overlay">
@@ -60,19 +112,14 @@ export function ExperienceOverlay() {
       </div>
 
       <section
-        className="panel"
-        style={{ opacity: heroO, pointerEvents: heroO > 0.15 ? 'auto' : 'none' }}
+        className="panel panel-hero"
+        style={{
+          opacity: Math.max(heroO, 0.001),
+          pointerEvents: heroO > 0.05 ? 'auto' : 'none',
+        }}
       >
-        <PanelContent active={heroO > 0.12}>
+        <PanelContent active={heroO > 0.05} instant>
           <div className="hero-panel">
-            <motion.p
-              className="eyebrow"
-              initial={{ opacity: 0, letterSpacing: '0.45em' }}
-              animate={{ opacity: 1, letterSpacing: '0.28em' }}
-              transition={{ duration: 0.9, ease }}
-            >
-              {heroCopy.brand}
-            </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
@@ -88,12 +135,16 @@ export function ExperienceOverlay() {
             >
               {heroCopy.sub}
             </motion.p>
+            <p className="intro-guide">
+              Siteyi keşfetmek için <strong>aşağı kaydırın</strong> veya butona tıklayın.
+              Her kaydırışta yeni bir hizmet sahnesi açılır.
+            </p>
             <div className="hero-actions">
               <button
                 type="button"
                 className="btn primary"
                 data-cursor="ENTER"
-                onClick={() => scrollToProgress(0.22)}
+                onClick={() => scrollToProgress(servicesStop)}
               >
                 Hizmetleri Keşfet →
               </button>
@@ -101,73 +152,31 @@ export function ExperienceOverlay() {
                 type="button"
                 className="btn ghost"
                 data-cursor="VIEW"
-                onClick={() => scrollToProgress(0.88)}
+                onClick={() => scrollToProgress(contactStop)}
               >
                 İletişim
               </button>
             </div>
-            <ScrollHint visible={progress < 0.08} />
+            <ScrollHint visible={progress < 0.1} />
           </div>
         </PanelContent>
       </section>
 
-      <section
-        className="panel"
-        style={{ opacity: Math.max(webO, 0.001), pointerEvents: webO > 0.15 ? 'auto' : 'none' }}
-      >
-        <PanelContent active={webO > 0.18}>
-          <p className="scene-tag">SCENE 01 — WEB</p>
-          <h2>{services.web.title}</h2>
-          <PriceReveal value={services.web.price} label={services.web.priceLabel} active={webO > 0.4} />
-          <p className="lead">{services.web.subtitle}</p>
-          <p className="body">{services.web.description}</p>
-          <p className="note">{services.web.note}</p>
-        </PanelContent>
-      </section>
-
-      <section
-        className="panel"
-        style={{ opacity: Math.max(ecoO, 0.001), pointerEvents: ecoO > 0.15 ? 'auto' : 'none' }}
-      >
-        <PanelContent active={ecoO > 0.18}>
-          <p className="scene-tag">SCENE 02 — E-COMMERCE</p>
-          <h2>{services.ecommerce.title}</h2>
-          <PriceReveal
-            value={services.ecommerce.price}
-            label={services.ecommerce.priceLabel}
-            active={ecoO > 0.4}
-          />
-          <p className="lead">{services.ecommerce.subtitle}</p>
-          <p className="body">{services.ecommerce.description}</p>
-          <p className="note">{services.ecommerce.note}</p>
-        </PanelContent>
-      </section>
-
-      <section
-        className="panel"
-        style={{ opacity: Math.max(mobO, 0.001), pointerEvents: mobO > 0.15 ? 'auto' : 'none' }}
-      >
-        <PanelContent active={mobO > 0.18}>
-          <p className="scene-tag">SCENE 03 — MOBILE</p>
-          <h2>{services.mobile.title}</h2>
-          <PriceReveal
-            value={services.mobile.price}
-            label={services.mobile.priceLabel}
-            active={mobO > 0.4}
-          />
-          <p className="lead">{services.mobile.subtitle}</p>
-          <p className="body">{services.mobile.description}</p>
-          <p className="platform">{services.mobile.platform}</p>
-          <p className="note">{services.mobile.note}</p>
-        </PanelContent>
-      </section>
+      <ServicePanel opacity={webO} tag="SCENE 01 — WEB" service={services.web} />
+      <ServicePanel opacity={ecoO} tag="SCENE 02 — E-COMMERCE" service={services.ecommerce} />
+      <ServicePanel opacity={mobO} tag="SCENE 03 — MOBILE" service={services.mobile} />
+      <ServicePanel opacity={qrO} tag="SCENE 04 — QR MENÜ" service={services.qr} />
+      <ServicePanel opacity={customO} tag="SCENE 05 — ÖZEL YAZILIM" service={services.custom} />
 
       <section
         className="panel cta-panel"
-        style={{ opacity: Math.max(ctaO, 0.001), pointerEvents: ctaO > 0.15 ? 'auto' : 'none' }}
+        style={{
+          opacity: Math.max(ctaO, 0.001),
+          pointerEvents: ctaO > 0.15 ? 'auto' : 'none',
+        }}
       >
         <PanelContent active={ctaO > 0.18}>
-          <p className="scene-tag">SCENE 04 — CONTACT</p>
+          <p className="scene-tag">SCENE 06 — CONTACT</p>
           <h2>{ctaCopy.title}</h2>
           <p className="lead">{ctaCopy.subtitle}</p>
           <div className="cta-row">

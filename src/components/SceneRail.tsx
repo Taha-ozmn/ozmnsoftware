@@ -1,19 +1,12 @@
 import { motion } from 'framer-motion';
+import { navStops } from '../data/experience';
 import { useThrottledProgress } from '../hooks/useProgress';
 import { scrollToProgress } from '../utils/scrollTo';
 
-const stops = [
-  { id: 'hero', label: 'Giriş', progress: 0 },
-  { id: 'web', label: 'Web', progress: 0.22 },
-  { id: 'ecommerce', label: 'E-Ticaret', progress: 0.44 },
-  { id: 'mobile', label: 'Mobil', progress: 0.66 },
-  { id: 'contact', label: 'İletişim', progress: 0.88 },
-] as const;
-
 function activeIndex(progress: number) {
   let idx = 0;
-  for (let i = 0; i < stops.length; i++) {
-    if (progress + 0.05 >= stops[i].progress) idx = i;
+  for (let i = 0; i < navStops.length; i++) {
+    if (progress + 0.04 >= navStops[i].progress) idx = i;
   }
   return idx;
 }
@@ -24,7 +17,7 @@ export function SceneRail() {
 
   return (
     <nav className="scene-rail" aria-label="Sahne navigasyonu">
-      {stops.map((stop, i) => (
+      {navStops.map((stop, i) => (
         <button
           key={stop.id}
           type="button"
@@ -55,7 +48,7 @@ export function ScrollHint({ visible }: { visible: boolean }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4, duration: 0.6 }}
-      onClick={() => scrollToProgress(Math.min(progress + 0.22, 1))}
+      onClick={() => scrollToProgress(Math.min(progress + 0.14, 1))}
     >
       <span className="scroll-hint-mouse" aria-hidden>
         <span className="scroll-hint-wheel" />

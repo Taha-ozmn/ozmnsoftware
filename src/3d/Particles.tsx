@@ -15,15 +15,15 @@ export function Particles({ count = 480, mouseInfluence = true }: ParticlesProps
   const mouse = useRef({ x: 0, y: 0 });
   const material = useRef<THREE.PointsMaterial>(null);
   const color = useMemo(() => new THREE.Color(palette.ice), []);
-  const ice = useMemo(() => new THREE.Color(palette.ice), []);
-  const aqua = useMemo(() => new THREE.Color(palette.aqua), []);
+  const ink = useMemo(() => new THREE.Color(palette.ice), []);
+  const forest = useMemo(() => new THREE.Color(palette.sky), []);
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       arr[i * 3] = (Math.random() - 0.5) * 26;
       arr[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      arr[i * 3 + 2] = -Math.random() * 46;
+      arr[i * 3 + 2] = -Math.random() * 70;
     }
     return arr;
   }, [count]);
@@ -36,7 +36,7 @@ export function Particles({ count = 480, mouseInfluence = true }: ParticlesProps
     ref.current.position.z = p * -2;
 
     if (material.current) {
-      color.copy(ice).lerp(aqua, p);
+      color.copy(ink).lerp(forest, p * 0.7);
       material.current.color.copy(color);
       material.current.opacity = 0.4 + Math.sin(t * 0.7) * 0.1 + p * 0.12;
     }
