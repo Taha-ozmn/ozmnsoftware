@@ -847,6 +847,16 @@ a {
   }
 }
 
+/* Desktop text left-aligned (as before) */
+@media (min-width: 601px) {
+  .panel {
+    justify-items: start;
+  }
+  .hero-panel {
+    justify-self: start;
+  }
+}
+
 /* Additional responsive breakpoints */
 @media (max-width: 600px) {
   .nav-links button {
@@ -869,6 +879,11 @@ a {
     letter-spacing: 0.12em;
     margin-bottom: 1.5rem;
   }
+  /* Shift splash screen slightly left on mobile */
+  .splash {
+    place-items: center;
+    transform: translateX(-10px);
+  }
 }
 @media (max-width: 480px) {
   .nav-links button {
@@ -890,5 +905,10 @@ a {
     font-size: 0.74rem;
     letter-spacing: 0.11em;
     margin-bottom: 1.5rem;
+  }
+  /* Shift splash screen slightly left on mobile */
+  .splash {
+    place-items: center;
+    transform: translateX(-10px);
   }
 }
