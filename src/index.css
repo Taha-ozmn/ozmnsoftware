@@ -279,7 +279,7 @@ a {
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, 10px);
+    translate: translate(-50%, 10px);
   }
 }
 
@@ -834,21 +834,6 @@ a {
   letter-spacing: 0.08em;
 }
 
-@media (max-width: 720px) {
-  .panel {
-    align-items: end;
-    padding-bottom: 2rem;
-  }
-
-  .panel-inner {
-    width: 100%;
-  }
-
-  .nav-links a {
-    letter-spacing: 0.1em;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .experience,
   .btn,
@@ -857,5 +842,35 @@ a {
   .splash-glow {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Additional responsive breakpoints */
+@media (max-width: 600px) {
+  .nav-links button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+  .scene-rail {
+    right: 0.5rem;
+    gap: 0.4rem;
+  }
+  .panel {
+    padding: clamp(4rem, 12vh, 6rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 8vh, 4rem);
+  }
+}
+@media (max-width: 480px) {
+  .nav-links button {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+  .scene-rail {
+    right: 0.4rem;
+    gap: 0.3rem;
+  }
+  .panel {
+    padding: clamp(3.5rem, 12vh, 5rem) clamp(0.8rem, 4vw, 2.5rem) clamp(1.5rem, 8vh, 3.5rem);
   }
 }
