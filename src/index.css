@@ -862,10 +862,10 @@ a {
     padding: clamp(4rem, 12vh, 6rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 8vh, 4rem);
   }
   .hero-panel h1 {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
   }
   .sub {
-    font-size: 0.75rem;
+    font-size: 0.80rem;
     letter-spacing: 0.12em;
     margin-bottom: 1.5rem;
   }
@@ -884,10 +884,11 @@ a {
     padding: clamp(3.5rem, 12vh, 5rem) clamp(0.8rem, 4vw, 2.5rem) clamp(1.5rem, 8vh, 3.5rem);
   }
   .hero-panel h1 {
-    font-size: clamp(1.2rem, 3.5vw, 2rem);
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
   }
   .sub {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
+    letter-spacing: 0.11em;
+    margin-bottom: 1.5rem;
   }
 }
