@@ -183,6 +183,31 @@ a {
   z-index: 2;
   width: min(520px, calc(100% - 2.5rem));
   text-align: center;
+  padding: 0 1rem;
+}
+
+@media (max-width: 480px) {
+  .splash-content {
+    width: min(480px, calc(100% - 2rem));
+    padding: 0 0.5rem;
+  }
+
+  .splash-kicker {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    margin-bottom: 0.9rem;
+  }
+
+  .splash-brand {
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .splash-tag {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
 }
 
 .splash-kicker {
@@ -910,5 +935,21 @@ a {
   .splash {
     place-items: center;
     transform: translateX(-10px);
+  }
+
+  /* Enhanced loading screen for mobile */
+  .splash-progress {
+    margin: 2.8rem auto 0;
+    width: min(320px, 85%);
+  }
+  .splash-progress-track {
+    height: 3px;
+  }
+  .splash-percent {
+    font-size: 0.8rem;
+  }
+  .splash-hint {
+    font-size: 0.9rem;
+    margin-top: 1.6rem;
   }
 }
