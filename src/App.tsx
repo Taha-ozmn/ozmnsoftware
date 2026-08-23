@@ -14,10 +14,10 @@ const ExperienceCanvas = lazy(() =>
 );
 
 function App() {
-  const [ready, setReady] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const isMobile = useIsMobile();
   const webgl = useWebGLSupport();
+  const [ready, setReady] = useState(!isMobile);
   useExperienceScroll(ready && siteConfig.enableSmoothScroll && !reducedMotion);
   const scrolled = useNavScrolledFromProgress();
   const onDone = useCallback(() => setReady(true), []);
