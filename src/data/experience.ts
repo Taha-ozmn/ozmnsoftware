@@ -14,7 +14,7 @@ export const scenes = [
   { id: 'mobile' as const, label: 'Mobile', range: [0.4, 0.54] as const },
   { id: 'qr' as const, label: 'QR Menu', range: [0.54, 0.68] as const },
   { id: 'custom' as const, label: 'Custom', range: [0.68, 0.84] as const },
-  { id: 'cta' as const, label: 'Contact', range: [0.84, 1] as const },
+  { id: 'cta' as const, label: 'İletişim', range: [0.84, 1] as const },
 ];
 
 export type ServiceCopy = {

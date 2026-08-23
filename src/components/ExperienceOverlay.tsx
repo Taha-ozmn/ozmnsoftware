@@ -176,7 +176,7 @@ export function ExperienceOverlay() {
         }}
       >
         <PanelContent active={ctaO > 0.18}>
-          <p className="scene-tag">SCENE 06 — CONTACT</p>
+          <p className="scene-tag">SCENE 06 — İLETİŞİM</p>
           <h2>{ctaCopy.title}</h2>
           <p className="lead">{ctaCopy.subtitle}</p>
           <div className="cta-row">
