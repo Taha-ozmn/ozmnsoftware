@@ -8,7 +8,6 @@ import {
   navStops,
 } from '../data/experience';
 import { getWhatsAppUrl, siteConfig } from '../config/site';
-import { PriceReveal } from './PriceReveal';
 import { MagneticButton } from './MagneticButton';
 import { ScrollHint } from './SceneRail';
 import { useThrottledProgress } from '../hooks/useProgress';
@@ -80,12 +79,6 @@ function ServicePanel({
       <PanelContent active={opacity > 0.18}>
         <p className="scene-tag">{tag}</p>
         <h2>{service.title}</h2>
-        <PriceReveal
-          value={service.price}
-          label={service.priceLabel}
-          active={opacity > 0.4}
-          quoteOnly={service.quoteOnly}
-        />
         <p className="lead">{service.subtitle}</p>
         <p className="body">{service.description}</p>
         {service.platform ? <p className="platform">{service.platform}</p> : null}

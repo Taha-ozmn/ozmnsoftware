@@ -19,61 +19,46 @@ export const scenes = [
 
 export type ServiceCopy = {
   title: string;
-  price: number;
-  priceLabel: string;
   subtitle: string;
   description: string;
   note: string;
   platform?: string;
-  quoteOnly?: boolean;
 };
 
 export const services = {
   web: {
     title: 'KURUMSAL WEB SİTESİ',
-    price: 8000,
-    priceLabel: '8.000 TL',
     subtitle: 'Modern ve profesyonel dijital vitrin.',
     description:
       'Markanızın dijital dünyadaki ilk izlenimini güçlü bir deneyime dönüştürüyoruz.',
-    note: 'Domain / alan adı dahil değildir.',
+    note: 'Domain / alan adı proje kapsamına göre planlanır.',
   },
   ecommerce: {
     title: 'E-TİCARET',
-    price: 29000,
-    priceLabel: '29.000 TL+',
-    subtitle: 'Başlangıç fiyatı',
+    subtitle: 'Satış odaklı, modern ve ölçeklenebilir deneyimler.',
     description: 'Satış odaklı, modern ve ölçeklenebilir e-ticaret deneyimleri.',
-    note:
-      'Domain, ödeme altyapısı ücretleri ve üçüncü taraf servis ücretleri dahil değildir. Proje kapsamına göre fiyatlandırma değişebilir.',
+    note: 'Domain, ödeme altyapısı ve üçüncü taraf servisler proje kapsamına göre planlanır.',
   },
   mobile: {
     title: 'MOBİL UYGULAMA',
-    price: 39000,
-    priceLabel: '39.000 TL+',
-    subtitle: 'Başlangıç fiyatı',
+    subtitle: 'Fikrinizi güçlü bir mobil deneyime dönüştürüyoruz.',
     description: 'Fikrinizi güçlü bir mobil deneyime dönüştürüyoruz.',
     platform: 'iOS • Android',
-    note: 'API, App Store / Google Play ve üçüncü taraf servis ücretleri dahil değildir.',
+    note: 'API, App Store / Google Play ve üçüncü taraf servisler proje kapsamına göre planlanır.',
   },
   qr: {
     title: 'QR MENÜ',
-    price: 5000,
-    priceLabel: '5.000 TL',
     subtitle: 'Restoran & cafe dijital menü sistemi.',
     description:
       'Masadan QR ile açılan, anlık güncellenebilir, çok dilli ve markanıza özel dijital menü deneyimi.',
-    note: 'Hosting, domain ve SMS/ödeme entegrasyonları dahil değildir. Kapsama göre fiyat değişebilir.',
+    note: 'Hosting, domain ve SMS/ödeme entegrasyonları proje kapsamına göre planlanır.',
   },
   custom: {
     title: 'ÖZEL YAZILIM',
-    price: 0,
-    priceLabel: 'Teklif Üzerine',
-    subtitle: 'İşinize özel dijital sistemler.',
+    subtitle: 'İhtiyacınıza özel dijital sistemler.',
     description:
       'Yönetim panelleri, otomasyon, API entegrasyonları, iç süreç yazılımları ve kurumsal araçlar — ihtiyacınıza göre sıfırdan tasarlanır.',
-    note: 'Kapsam, süre ve entegrasyon ihtiyacına göre özel teklif hazırlanır.',
-    quoteOnly: true,
+    note: 'Kapsam, süre ve entegrasyon ihtiyacına göre proje planı hazırlanır.',
   },
 } as const satisfies Record<string, ServiceCopy>;
 

@@ -755,24 +755,6 @@ a {
   color: var(--accent-2);
 }
 
-.price {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 8vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  margin: 0.2rem 0 0.8rem;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 12px rgba(110, 210, 255, 0.25));
-}
-
-.price-quote {
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  letter-spacing: -0.03em;
-}
-
 .lead {
   font-size: 1.1rem;
   color: #d0d0d0;
